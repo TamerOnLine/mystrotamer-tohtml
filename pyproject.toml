@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.20.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mystrotamer-tohtml"
+version = "0.1.0"
+description = "Convert Markdown to a styled HTML document with print + dark/light toggle."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "YOUR_NAME" }]
+keywords = ["markdown", "html", "converter", "docs", "rtl", "dark-mode"]
+dependencies = [
+  "markdown-it-py>=3.0.0",
+]
+
+[project.scripts]
+tohtml = "tohtml.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tohtml"]
